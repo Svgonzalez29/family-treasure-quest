@@ -2,13 +2,13 @@ import { createFileRoute } from "@tanstack/react-router";
 import { Layout } from "@/components/site/Layout";
 import { StatChip } from "@/components/site/StatChip";
 import { Coins, Trophy, Flame, Sparkles, Heart } from "lucide-react";
-import mascot from "@/assets/mascot.png";
+import family from "@/assets/family.png";
 
 export const Route = createFileRoute("/familia")({
   head: () => ({
     meta: [
       { title: "Mi familia — Tesoro Familiar" },
-      { name: "description", content: "Avatar familiar, progreso, insignias, mascotas y retos activos." },
+      { name: "description", content: "Perfil de familia, progreso, insignias, miembros y retos activos." },
     ],
   }),
   component: FamiliaPage,
@@ -42,8 +42,8 @@ function FamiliaPage() {
           <div className="absolute -right-10 -top-10 w-72 h-72 bg-coral/40 blur-3xl rounded-full" />
           <div className="absolute -left-10 bottom-0 w-64 h-64 bg-sunny/40 blur-3xl rounded-full" />
           <div className="relative grid md:grid-cols-[auto_1fr_auto] gap-6 items-center">
-            <div className="relative w-28 h-28 rounded-3xl bg-gradient-coral grid place-items-center shadow-glow">
-              <img src={mascot} alt="" className="w-24 h-24 object-contain" width={1024} height={1024} loading="lazy" />
+            <div className="relative w-28 h-28 rounded-3xl bg-gradient-coral grid place-items-center shadow-glow overflow-hidden">
+              <img src={family} alt="" className="w-28 h-28 object-contain" width={1280} height={1024} loading="lazy" />
             </div>
             <div>
               <div className="text-xs uppercase tracking-[0.18em] font-bold text-sunny">Familia · Antioquia</div>
