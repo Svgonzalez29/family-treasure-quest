@@ -14,7 +14,80 @@ export type Database = {
   }
   public: {
     Tables: {
-      [_ in never]: never
+      families: {
+        Row: {
+          created_at: string
+          family_name: string
+          id: string
+          level: number
+          points: number
+          regional: string
+          streak: number
+          updated_at: string
+          user_id: string
+        }
+        Insert: {
+          created_at?: string
+          family_name: string
+          id?: string
+          level?: number
+          points?: number
+          regional: string
+          streak?: number
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          created_at?: string
+          family_name?: string
+          id?: string
+          level?: number
+          points?: number
+          regional?: string
+          streak?: number
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
+      family_members: {
+        Row: {
+          created_at: string
+          emoji: string
+          family_id: string
+          id: string
+          level: number
+          name: string
+          role: string
+        }
+        Insert: {
+          created_at?: string
+          emoji?: string
+          family_id: string
+          id?: string
+          level?: number
+          name: string
+          role: string
+        }
+        Update: {
+          created_at?: string
+          emoji?: string
+          family_id?: string
+          id?: string
+          level?: number
+          name?: string
+          role?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "family_members_family_id_fkey"
+            columns: ["family_id"]
+            isOneToOne: false
+            referencedRelation: "families"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
     }
     Views: {
       [_ in never]: never
