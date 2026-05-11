@@ -11,7 +11,9 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as RetosRouteImport } from './routes/retos'
 import { Route as RankingRouteImport } from './routes/ranking'
+import { Route as OnboardingRouteImport } from './routes/onboarding'
 import { Route as MapaRouteImport } from './routes/mapa'
+import { Route as LoginRouteImport } from './routes/login'
 import { Route as FamiliaRouteImport } from './routes/familia'
 import { Route as IndexRouteImport } from './routes/index'
 
@@ -25,9 +27,19 @@ const RankingRoute = RankingRouteImport.update({
   path: '/ranking',
   getParentRoute: () => rootRouteImport,
 } as any)
+const OnboardingRoute = OnboardingRouteImport.update({
+  id: '/onboarding',
+  path: '/onboarding',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const MapaRoute = MapaRouteImport.update({
   id: '/mapa',
   path: '/mapa',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const LoginRoute = LoginRouteImport.update({
+  id: '/login',
+  path: '/login',
   getParentRoute: () => rootRouteImport,
 } as any)
 const FamiliaRoute = FamiliaRouteImport.update({
@@ -44,14 +56,18 @@ const IndexRoute = IndexRouteImport.update({
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/familia': typeof FamiliaRoute
+  '/login': typeof LoginRoute
   '/mapa': typeof MapaRoute
+  '/onboarding': typeof OnboardingRoute
   '/ranking': typeof RankingRoute
   '/retos': typeof RetosRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/familia': typeof FamiliaRoute
+  '/login': typeof LoginRoute
   '/mapa': typeof MapaRoute
+  '/onboarding': typeof OnboardingRoute
   '/ranking': typeof RankingRoute
   '/retos': typeof RetosRoute
 }
@@ -59,22 +75,48 @@ export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/familia': typeof FamiliaRoute
+  '/login': typeof LoginRoute
   '/mapa': typeof MapaRoute
+  '/onboarding': typeof OnboardingRoute
   '/ranking': typeof RankingRoute
   '/retos': typeof RetosRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/familia' | '/mapa' | '/ranking' | '/retos'
+  fullPaths:
+    | '/'
+    | '/familia'
+    | '/login'
+    | '/mapa'
+    | '/onboarding'
+    | '/ranking'
+    | '/retos'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/familia' | '/mapa' | '/ranking' | '/retos'
-  id: '__root__' | '/' | '/familia' | '/mapa' | '/ranking' | '/retos'
+  to:
+    | '/'
+    | '/familia'
+    | '/login'
+    | '/mapa'
+    | '/onboarding'
+    | '/ranking'
+    | '/retos'
+  id:
+    | '__root__'
+    | '/'
+    | '/familia'
+    | '/login'
+    | '/mapa'
+    | '/onboarding'
+    | '/ranking'
+    | '/retos'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   FamiliaRoute: typeof FamiliaRoute
+  LoginRoute: typeof LoginRoute
   MapaRoute: typeof MapaRoute
+  OnboardingRoute: typeof OnboardingRoute
   RankingRoute: typeof RankingRoute
   RetosRoute: typeof RetosRoute
 }
@@ -95,11 +137,25 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof RankingRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/onboarding': {
+      id: '/onboarding'
+      path: '/onboarding'
+      fullPath: '/onboarding'
+      preLoaderRoute: typeof OnboardingRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/mapa': {
       id: '/mapa'
       path: '/mapa'
       fullPath: '/mapa'
       preLoaderRoute: typeof MapaRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/login': {
+      id: '/login'
+      path: '/login'
+      fullPath: '/login'
+      preLoaderRoute: typeof LoginRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/familia': {
@@ -122,10 +178,22 @@ declare module '@tanstack/react-router' {
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   FamiliaRoute: FamiliaRoute,
+  LoginRoute: LoginRoute,
   MapaRoute: MapaRoute,
+  OnboardingRoute: OnboardingRoute,
   RankingRoute: RankingRoute,
   RetosRoute: RetosRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
   ._addFileTypes<FileRouteTypes>()
+
+import type { getRouter } from './router.tsx'
+import type { startInstance } from './start.ts'
+declare module '@tanstack/react-start' {
+  interface Register {
+    ssr: true
+    router: Awaited<ReturnType<typeof getRouter>>
+    config: Awaited<ReturnType<typeof startInstance.getOptions>>
+  }
+}
