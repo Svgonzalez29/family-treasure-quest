@@ -1,5 +1,8 @@
-import { Link } from "@tanstack/react-router";
-import { Flame, Map, Trophy, Sparkles, Users, Heart } from "lucide-react";
+import { Link, useNavigate } from "@tanstack/react-router";
+import { Flame, Map, Trophy, Sparkles, Users, Heart, LogIn, LogOut } from "lucide-react";
+import { useSession } from "@/hooks/useSession";
+import { supabase } from "@/integrations/supabase/client";
+import { toast } from "sonner";
 
 const nav = [
   { to: "/", label: "Inicio", icon: Sparkles },
@@ -10,6 +13,15 @@ const nav = [
 ] as const;
 
 export function Header() {
+  const { user } = useSession();
+  const navigate = useNavigate();
+
+  const handleLogout = async () => {
+    await supabase.auth.signOut();
+    toast.success("¡Hasta pronto!");
+    navigate({ to: "/" });
+  };
+
   return (
     <header className="sticky top-0 z-50 px-4 pt-4">
       <div className="mx-auto max-w-7xl glass rounded-3xl shadow-soft flex items-center justify-between px-4 sm:px-6 py-3">
@@ -19,7 +31,7 @@ export function Header() {
           </div>
           <div className="leading-tight">
             <div className="text-[10px] font-semibold uppercase tracking-[0.18em] text-coral">Tesoro Familiar</div>
-            <div className="text-sm font-bold">Las recetas que unen corazones</div>
+            <div className="text-sm font-bold hidden sm:block">Las recetas que unen corazones</div>
           </div>
         </Link>
         <nav className="hidden md:flex items-center gap-1">
@@ -37,14 +49,27 @@ export function Header() {
           ))}
         </nav>
         <div className="flex items-center gap-2">
-          <div className="hidden sm:flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-sunny/30 border border-gold/40 text-sm font-bold">
-            <span className="text-base">🪙</span> 1,240
-          </div>
-          <div className="flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-coral/15 border border-coral/30 text-sm font-bold text-coral">
-            🔥 7
-          </div>
+          {user ? (
+            <button
+              onClick={handleLogout}
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-card border border-border text-sm font-bold hover:bg-secondary transition"
+              title="Cerrar sesión"
+            >
+              <LogOut className="w-4 h-4" />
+              <span className="hidden sm:inline">Salir</span>
+            </button>
+          ) : (
+            <Link
+              to="/login"
+              className="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full bg-gradient-coral text-primary-foreground text-sm font-extrabold shadow-soft hover:scale-105 transition"
+            >
+              <LogIn className="w-4 h-4" />
+              <span>Entrar</span>
+            </Link>
+          )}
         </div>
       </div>
     </header>
   );
 }
+

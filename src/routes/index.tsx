@@ -50,7 +50,7 @@ function Home() {
                 Las recetas que unen corazones. Cocinen, jueguen y descubran juntos los tesoros que solo se encuentran en familia.
               </p>
               <div className="mt-8 flex flex-wrap items-center gap-3">
-                <Link to="/retos" className="group inline-flex items-center gap-2 bg-cream text-ink font-extrabold text-base px-6 py-3.5 rounded-full shadow-glow hover:scale-105 transition animate-pulse-glow">
+                <Link to="/login" className="group inline-flex items-center gap-2 bg-cream text-ink font-extrabold text-base px-6 py-3.5 rounded-full shadow-glow hover:scale-105 transition animate-pulse-glow">
                   Comenzar aventura
                   <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition" />
                 </Link>
