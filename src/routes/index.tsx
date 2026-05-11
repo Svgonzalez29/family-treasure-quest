@@ -2,16 +2,17 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { Layout } from "@/components/site/Layout";
 import { ChallengeCard } from "@/components/site/ChallengeCard";
 import { StatChip } from "@/components/site/StatChip";
-import mascot from "@/assets/mascot.png";
+import family from "@/assets/family.png";
+import { fmt } from "@/lib/fmt";
 import { Trophy, Coins, Flame, Sparkles, ArrowRight, MapPin, Heart, MessageCircle, Share2 } from "lucide-react";
 
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
       { title: "La Búsqueda del Tesoro Familiar — Las recetas que unen corazones" },
-      { name: "description", content: "Una aventura familiar interactiva: retos, mapas, mascotas y recetas que unen corazones." },
+      { name: "description", content: "Una aventura familiar interactiva: retos, mapa del tesoro y recetas para unir corazones." },
       { property: "og:title", content: "La Búsqueda del Tesoro Familiar" },
-      { property: "og:description", content: "Retos, mapas, mascotas y recetas. Vive la aventura en familia." },
+      { property: "og:description", content: "Las recetas que unen corazones. Vive la aventura en familia." },
     ],
   }),
   component: Home,
@@ -46,7 +47,7 @@ function Home() {
                 <span className="bg-gradient-to-r from-sunny via-cream to-sunny bg-clip-text text-transparent">tesoro familiar</span>
               </h1>
               <p className="mt-5 text-lg sm:text-xl opacity-95 max-w-xl text-balance">
-                Las recetas que unen corazones. Cocinen, jueguen y descubran tesoros escondidos en cada rincón del mapa.
+                Las recetas que unen corazones. Cocinen, jueguen y descubran juntos los tesoros que solo se encuentran en familia.
               </p>
               <div className="mt-8 flex flex-wrap items-center gap-3">
                 <Link to="/retos" className="group inline-flex items-center gap-2 bg-cream text-ink font-extrabold text-base px-6 py-3.5 rounded-full shadow-glow hover:scale-105 transition animate-pulse-glow">
@@ -65,19 +66,19 @@ function Home() {
               </div>
             </div>
 
-            {/* Mascot */}
-            <div className="relative h-[360px] sm:h-[440px] flex items-center justify-center">
-              <div className="absolute w-72 h-72 rounded-full bg-sunny/40 blur-3xl" />
+            {/* Family illustration */}
+            <div className="relative h-[360px] sm:h-[460px] flex items-center justify-center">
+              <div className="absolute w-80 h-80 rounded-full bg-sunny/40 blur-3xl" />
               <img
-                src={mascot}
-                alt="Zorrito chef, mascota guía"
-                className="relative w-[300px] sm:w-[380px] drop-shadow-2xl animate-float"
-                width={1024}
+                src={family}
+                alt="Familia abrazada sosteniendo la llave del tesoro"
+                className="relative w-[320px] sm:w-[420px] drop-shadow-2xl animate-float"
+                width={1280}
                 height={1024}
               />
               <div className="absolute top-6 right-2 sm:right-10 glass rounded-2xl px-3 py-2 shadow-soft animate-pop">
-                <div className="text-[10px] uppercase font-bold tracking-wider text-coral">Zorro Chef</div>
-                <div className="text-sm font-bold">¡Tu familia subió de nivel! 🎉</div>
+                <div className="text-[10px] uppercase font-bold tracking-wider text-coral">En familia</div>
+                <div className="text-sm font-bold">¡Subieron de nivel juntos! 🎉</div>
               </div>
               <div className="absolute bottom-10 left-0 sm:left-4 glass rounded-2xl px-3 py-2 shadow-soft animate-pop" style={{ animationDelay: "0.3s" }}>
                 <div className="text-sm font-bold">+250 monedas 🪙</div>
@@ -99,16 +100,16 @@ function Home() {
       <section className="mx-auto max-w-7xl mt-14">
         <SectionHeader
           eyebrow="Retos activos"
-          title="Hoy hay tesoros por descubrir"
+          title="Hoy hay tesoros por descubrir, juntos"
           action={<Link to="/retos" className="text-sm font-bold text-coral inline-flex items-center gap-1 hover:gap-2 transition-all">Ver todos <ArrowRight className="w-4 h-4" /></Link>}
         />
         <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
-          <ChallengeCard emoji="🍳" title="Desayuno sorpresa" subtitle="Prepara el desayuno secreto del Zorro Chef" difficulty="Fácil" points={120} progress={65} tint="sun" />
-          <ChallengeCard emoji="🐾" title="Aventura con tu mascota" subtitle="Saca a tu peludo y captura 3 momentos" difficulty="Medio" points={250} progress={30} tint="coral" />
-          <ChallengeCard emoji="💌" title="Carta al corazón" subtitle="Escríbele algo lindo a alguien de tu familia" difficulty="Fácil" points={150} progress={80} tint="rose" />
-          <ChallengeCard emoji="🌶️" title="MasterChef en casa" subtitle="Cocina la receta secreta de la abuela" difficulty="Épico" points={500} progress={15} tint="ink" />
-          <ChallengeCard emoji="🗺️" title="Explora un mundo" subtitle="Desbloquea el restaurante de la isla dorada" difficulty="Medio" points={300} progress={45} tint="sun" />
-          <ChallengeCard emoji="📸" title="Foto familiar" subtitle="Comparte una foto en el muro familiar" difficulty="Fácil" points={100} progress={50} tint="coral" />
+          <ChallengeCard emoji="🍳" title="Desayuno en familia" subtitle="Sorprendan a alguien preparándole el desayuno" difficulty="Fácil" points={120} progress={65} tint="sun" />
+          <ChallengeCard emoji="🤝" title="Manos a la obra" subtitle="Cocinen un plato entre todos, sin celulares" difficulty="Medio" points={250} progress={30} tint="coral" />
+          <ChallencardWrapper />
+          <ChallengeCard emoji="🌶️" title="Receta de la abuela" subtitle="Revivan juntos la receta secreta familiar" difficulty="Épico" points={500} progress={15} tint="ink" />
+          <ChallengeCard emoji="🗺️" title="Exploren un mundo" subtitle="Desbloqueen juntos el restaurante de la isla dorada" difficulty="Medio" points={300} progress={45} tint="sun" />
+          <ChallengeCard emoji="📸" title="Foto familiar" subtitle="Compartan una foto en el muro familiar" difficulty="Fácil" points={100} progress={50} tint="coral" />
         </div>
       </section>
 
@@ -131,7 +132,7 @@ function Home() {
                 </div>
                 <div className="text-right">
                   <div className="text-2xl">{r.emoji}</div>
-                  <div className="text-xs font-bold text-muted-foreground">{r.points.toLocaleString()} pts</div>
+                  <div className="text-xs font-bold text-muted-foreground">{fmt(r.points)} pts</div>
                 </div>
               </li>
             ))}
@@ -143,9 +144,9 @@ function Home() {
           <div className="absolute -right-10 -top-10 w-60 h-60 bg-coral/40 blur-3xl rounded-full" />
           <SectionHeader eyebrow="Muro familiar" title="Lo que pasa en la comunidad" tone="dark" />
           <div className="space-y-4 relative">
-            <FeedPost name="Los Ramírez" region="Antioquia" emoji="🥘" text="¡Cocinamos la receta secreta y volamos al podio!" likes={128} />
-            <FeedPost name="Los Salazar" region="Caribe" emoji="🐶" text="Max completó el reto mascota 🐾 ¡Foto épica!" likes={92} />
-            <FeedPost name="Los Cardona" region="Andina" emoji="💛" text="La carta de mi hija me sacó lágrimas. Gracias por esto." likes={211} />
+            <FeedPost name="Los Ramírez" region="Antioquia" emoji="🥘" text="Cocinamos juntos la receta secreta y volamos al podio." likes={128} />
+            <FeedPost name="Los Salazar" region="Caribe" emoji="👨‍👩‍👧" text="Mis hijos y yo completamos el reto. ¡Foto épica en familia!" likes={92} />
+            <FeedPost name="Los Cardona" region="Andina" emoji="💛" text="La carta de mi hija me sacó lágrimas. Gracias por unirnos." likes={211} />
           </div>
         </div>
       </section>
@@ -157,8 +158,8 @@ function Home() {
             <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-ink text-cream text-xs font-bold uppercase tracking-wider">
               <MapPin className="w-3.5 h-3.5" /> Mapa del tesoro
             </div>
-            <h2 className="mt-4 text-4xl sm:text-5xl font-black text-ink text-balance">Mundos llenos de sabor por desbloquear</h2>
-            <p className="mt-4 text-ink/80 text-lg max-w-md">Visita restaurantes temáticos, abre cofres, descubre recompensas y avanza estación tras estación.</p>
+            <h2 className="mt-4 text-4xl sm:text-5xl font-black text-ink text-balance">Mundos llenos de sabor para descubrir en familia</h2>
+            <p className="mt-4 text-ink/80 text-lg max-w-md">Visiten restaurantes temáticos, abran cofres, descubran recompensas y avancen estación tras estación, juntos.</p>
             <Link to="/mapa" className="mt-6 inline-flex items-center gap-2 bg-ink text-cream font-extrabold px-6 py-3.5 rounded-full shadow-soft hover:scale-105 transition">
               Explorar el mapa <ArrowRight className="w-5 h-5" />
             </Link>
@@ -186,6 +187,10 @@ function Home() {
       </footer>
     </Layout>
   );
+}
+
+function ChallencardWrapper() {
+  return <ChallengeCard emoji="💌" title="Carta al corazón" subtitle="Escríbele algo lindo a alguien de tu familia" difficulty="Fácil" points={150} progress={80} tint="rose" />;
 }
 
 function MiniStat({ value, label }: { value: string; label: string }) {

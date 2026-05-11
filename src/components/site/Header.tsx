@@ -1,6 +1,5 @@
 import { Link } from "@tanstack/react-router";
-import { Flame, Map, Trophy, Sparkles, Users } from "lucide-react";
-import mascot from "@/assets/mascot.png";
+import { Flame, Map, Trophy, Sparkles, Users, Heart } from "lucide-react";
 
 const nav = [
   { to: "/", label: "Inicio", icon: Sparkles },
@@ -15,8 +14,8 @@ export function Header() {
     <header className="sticky top-0 z-50 px-4 pt-4">
       <div className="mx-auto max-w-7xl glass rounded-3xl shadow-soft flex items-center justify-between px-4 sm:px-6 py-3">
         <Link to="/" className="flex items-center gap-2 group">
-          <div className="relative w-10 h-10 rounded-2xl bg-gradient-coral grid place-items-center shadow-soft overflow-hidden">
-            <img src={mascot} alt="" className="w-9 h-9 object-contain -mb-1" />
+          <div className="relative w-10 h-10 rounded-2xl bg-gradient-coral grid place-items-center shadow-soft">
+            <Heart className="w-5 h-5 text-primary-foreground fill-primary-foreground" />
           </div>
           <div className="leading-tight">
             <div className="text-[10px] font-semibold uppercase tracking-[0.18em] text-coral">Tesoro Familiar</div>

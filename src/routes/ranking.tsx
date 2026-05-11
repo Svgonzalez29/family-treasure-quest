@@ -1,6 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { Layout } from "@/components/site/Layout";
 import { Trophy, Crown, Medal } from "lucide-react";
+import { fmt } from "@/lib/fmt";
 
 export const Route = createFileRoute("/ranking")({
   head: () => ({
