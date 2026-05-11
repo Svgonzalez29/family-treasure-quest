@@ -6,24 +6,24 @@ export const Route = createFileRoute("/retos")({
   head: () => ({
     meta: [
       { title: "Retos — Tesoro Familiar" },
-      { name: "description", content: "Retos diarios, familiares, con mascotas y emocionales para ganar puntos y tesoros." },
+      { name: "description", content: "Retos diarios, familiares y emocionales para unir corazones y ganar tesoros." },
     ],
   }),
   component: RetosPage,
 });
 
-const tabs = ["Diarios", "Familiares", "Mascotas", "Emocionales", "Rápidos"] as const;
+const tabs = ["Diarios", "Familiares", "En pareja", "Emocionales", "Rápidos"] as const;
 
 const data = [
-  { emoji: "🍳", title: "Desayuno sorpresa", subtitle: "Prepara el desayuno secreto del Zorro Chef", difficulty: "Fácil", points: 120, progress: 65, tint: "sun" },
-  { emoji: "🐾", title: "Aventura con tu mascota", subtitle: "Saca a tu peludo y captura 3 momentos", difficulty: "Medio", points: 250, progress: 30, tint: "coral" },
+  { emoji: "🍳", title: "Desayuno en familia", subtitle: "Sorprendan a alguien preparándole el desayuno", difficulty: "Fácil", points: 120, progress: 65, tint: "sun" },
+  { emoji: "🤝", title: "Manos a la obra", subtitle: "Cocinen un plato entre todos, sin celulares", difficulty: "Medio", points: 250, progress: 30, tint: "coral" },
   { emoji: "💌", title: "Carta al corazón", subtitle: "Escríbele algo lindo a alguien de tu familia", difficulty: "Fácil", points: 150, progress: 80, tint: "rose" },
-  { emoji: "🌶️", title: "MasterChef en casa", subtitle: "Cocina la receta secreta de la abuela", difficulty: "Épico", points: 500, progress: 15, tint: "ink" },
-  { emoji: "🎵", title: "Playlist familiar", subtitle: "Arma la lista perfecta para cenar juntos", difficulty: "Fácil", points: 90, progress: 0, tint: "sun" },
+  { emoji: "🌶️", title: "Receta de la abuela", subtitle: "Revivan juntos la receta secreta familiar", difficulty: "Épico", points: 500, progress: 15, tint: "ink" },
+  { emoji: "🎵", title: "Playlist familiar", subtitle: "Armen la lista perfecta para cenar juntos", difficulty: "Fácil", points: 90, progress: 0, tint: "sun" },
   { emoji: "🧩", title: "Trivia de sabores", subtitle: "5 preguntas, 1 minuto, mucho sabor", difficulty: "Medio", points: 200, progress: 0, tint: "coral" },
-  { emoji: "🎨", title: "Dibuja a la familia", subtitle: "Retrato exprés con tu cómplice favorito", difficulty: "Fácil", points: 110, progress: 0, tint: "rose" },
-  { emoji: "🏃", title: "Caminata épica", subtitle: "30 minutos juntos, mascotas bienvenidas", difficulty: "Medio", points: 220, progress: 0, tint: "sun" },
-  { emoji: "🌙", title: "Noche de gratitud", subtitle: "3 cosas lindas antes de dormir", difficulty: "Fácil", points: 100, progress: 0, tint: "ink" },
+  { emoji: "🎨", title: "Dibuja a tu familia", subtitle: "Retrato exprés con tu cómplice favorito", difficulty: "Fácil", points: 110, progress: 0, tint: "rose" },
+  { emoji: "🏃", title: "Caminata épica", subtitle: "30 minutos juntos, al aire libre en familia", difficulty: "Medio", points: 220, progress: 0, tint: "sun" },
+  { emoji: "🌙", title: "Noche de gratitud", subtitle: "3 cosas lindas antes de dormir, todos juntos", difficulty: "Fácil", points: 100, progress: 0, tint: "ink" },
 ] as const;
 
 function RetosPage() {
