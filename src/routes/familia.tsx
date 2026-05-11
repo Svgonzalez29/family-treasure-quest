@@ -19,18 +19,19 @@ const badges = [
   { e: "🍳", n: "Chef" },
   { e: "🔥", n: "7 días" },
   { e: "💌", n: "Corazón" },
-  { e: "🐾", n: "Patitas" },
+  { e: "🤝", n: "Equipo" },
   { e: "🗺️", n: "Explorador" },
   { e: "🎵", n: "DJ" },
   { e: "🌶️", n: "Picante" },
 ];
 
 const members = [
+  { name: "Abuelo", role: "Abuelo", emoji: "👴", level: 15 },
   { name: "Carlos", role: "Papá", emoji: "👨", level: 12 },
   { name: "Lina", role: "Mamá", emoji: "👩", level: 14 },
   { name: "Mateo", role: "Hijo", emoji: "🧒", level: 9 },
   { name: "Sofi", role: "Hija", emoji: "👧", level: 8 },
-  { name: "Luna", role: "Mascota", emoji: "🐶", level: 6 },
+  { name: "Abuela", role: "Abuela", emoji: "👵", level: 13 },
 ];
 
 function FamiliaPage() {
