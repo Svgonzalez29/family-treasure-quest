@@ -8,6 +8,7 @@ type Props = {
   points: number;
   progress: number;
   tint?: "coral" | "sun" | "rose" | "ink";
+  image?: string;
 };
 
 const tints: Record<NonNullable<Props["tint"]>, string> = {
@@ -23,9 +24,15 @@ const diffBadge: Record<Props["difficulty"], string> = {
   "Épico": "bg-ink text-cream",
 };
 
-export function ChallengeCard({ emoji, title, subtitle, difficulty, points, progress, tint = "coral" }: Props) {
+export function ChallengeCard({ emoji, title, subtitle, difficulty, points, progress, tint = "coral", image }: Props) {
   return (
-    <article className={`relative overflow-hidden rounded-3xl p-5 hover-lift shadow-card ${tints[tint]} animate-fade-up`}>
+    <article className={`relative overflow-hidden rounded-3xl shadow-card hover-lift animate-fade-up ${tints[tint]}`}>
+      {image && (
+        <div className="w-full h-40 overflow-hidden rounded-t-3xl">
+          <img src={image} alt={title} className="w-full h-full object-cover" loading="lazy" />
+        </div>
+      )}
+      <div className="relative p-5">
       <div className="absolute -right-6 -top-6 text-[120px] leading-none opacity-25 select-none">{emoji}</div>
       <div className="flex items-center justify-between relative">
         <span className={`text-[11px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-full ${diffBadge[difficulty]}`}>{difficulty}</span>
@@ -48,6 +55,7 @@ export function ChallengeCard({ emoji, title, subtitle, difficulty, points, prog
             <Play className="w-4 h-4 fill-ink" /> Jugar
           </button>
         </div>
+      </div>
       </div>
     </article>
   );

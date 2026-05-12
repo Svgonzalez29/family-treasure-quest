@@ -104,12 +104,12 @@ function Home() {
           action={<Link to="/retos" className="text-sm font-bold text-coral inline-flex items-center gap-1 hover:gap-2 transition-all">Ver todos <ArrowRight className="w-4 h-4" /></Link>}
         />
         <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
-          <ChallengeCard emoji="🍳" title="Desayuno en familia" subtitle="Sorprendan a alguien preparándole el desayuno" difficulty="Fácil" points={120} progress={65} tint="sun" />
-          <ChallengeCard emoji="🤝" title="Manos a la obra" subtitle="Cocinen un plato entre todos, sin celulares" difficulty="Medio" points={250} progress={30} tint="coral" />
+          <ChallengeCard emoji="🍳" title="Desayuno en familia" subtitle="Sorprendan a alguien preparándole el desayuno" difficulty="Fácil" points={120} progress={65} tint="sun" image="https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?w=400&q=80" />
+          <ChallengeCard emoji="🤝" title="Manos a la obra" subtitle="Cocinen un plato entre todos, sin celulares" difficulty="Medio" points={250} progress={30} tint="coral" image="https://images.unsplash.com/photo-1609220136736-443140cffec6?w=400&q=80" />
           <ChallencardWrapper />
-          <ChallengeCard emoji="🌶️" title="Receta de la abuela" subtitle="Revivan juntos la receta secreta familiar" difficulty="Épico" points={500} progress={15} tint="ink" />
-          <ChallengeCard emoji="🗺️" title="Exploren un mundo" subtitle="Desbloqueen juntos el restaurante de la isla dorada" difficulty="Medio" points={300} progress={45} tint="sun" />
-          <ChallengeCard emoji="📸" title="Foto familiar" subtitle="Compartan una foto en el muro familiar" difficulty="Fácil" points={100} progress={50} tint="coral" />
+          <ChallengeCard emoji="🌶️" title="Receta de la abuela" subtitle="Revivan juntos la receta secreta familiar" difficulty="Épico" points={500} progress={15} tint="ink" image="https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?w=400&q=80" />
+          <ChallengeCard emoji="🗺️" title="Exploren un mundo" subtitle="Desbloqueen juntos el restaurante de la isla dorada" difficulty="Medio" points={300} progress={45} tint="sun" image="https://images.unsplash.com/photo-1416879595882-3373a0480b5b?w=400&q=80" />
+          <ChallengeCard emoji="📸" title="Foto familiar" subtitle="Compartan una foto en el muro familiar" difficulty="Fácil" points={100} progress={50} tint="coral" image="https://images.unsplash.com/photo-1609220136736-443140cffec6?w=400&q=80" />
         </div>
       </section>
 
@@ -190,7 +190,7 @@ function Home() {
 }
 
 function ChallencardWrapper() {
-  return <ChallengeCard emoji="💌" title="Carta al corazón" subtitle="Escríbele algo lindo a alguien de tu familia" difficulty="Fácil" points={150} progress={80} tint="rose" />;
+  return <ChallengeCard emoji="💌" title="Carta al corazón" subtitle="Escríbele algo lindo a alguien de tu familia" difficulty="Fácil" points={150} progress={80} tint="rose" image="https://images.unsplash.com/photo-1518199266791-5375a83190b7?w=400&q=80" />;
 }
 
 function MiniStat({ value, label }: { value: string; label: string }) {

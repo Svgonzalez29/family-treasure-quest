@@ -15,15 +15,15 @@ export const Route = createFileRoute("/retos")({
 const tabs = ["Diarios", "Familiares", "En pareja", "Emocionales", "Rápidos"] as const;
 
 const data = [
-  { emoji: "🍳", title: "Desayuno en familia", subtitle: "Sorprendan a alguien preparándole el desayuno", difficulty: "Fácil", points: 120, progress: 65, tint: "sun" },
-  { emoji: "🤝", title: "Manos a la obra", subtitle: "Cocinen un plato entre todos, sin celulares", difficulty: "Medio", points: 250, progress: 30, tint: "coral" },
-  { emoji: "💌", title: "Carta al corazón", subtitle: "Escríbele algo lindo a alguien de tu familia", difficulty: "Fácil", points: 150, progress: 80, tint: "rose" },
-  { emoji: "🌶️", title: "Receta de la abuela", subtitle: "Revivan juntos la receta secreta familiar", difficulty: "Épico", points: 500, progress: 15, tint: "ink" },
-  { emoji: "🎵", title: "Playlist familiar", subtitle: "Armen la lista perfecta para cenar juntos", difficulty: "Fácil", points: 90, progress: 0, tint: "sun" },
-  { emoji: "🧩", title: "Trivia de sabores", subtitle: "5 preguntas, 1 minuto, mucho sabor", difficulty: "Medio", points: 200, progress: 0, tint: "coral" },
-  { emoji: "🎨", title: "Dibuja a tu familia", subtitle: "Retrato exprés con tu cómplice favorito", difficulty: "Fácil", points: 110, progress: 0, tint: "rose" },
-  { emoji: "🏃", title: "Caminata épica", subtitle: "30 minutos juntos, al aire libre en familia", difficulty: "Medio", points: 220, progress: 0, tint: "sun" },
-  { emoji: "🌙", title: "Noche de gratitud", subtitle: "3 cosas lindas antes de dormir, todos juntos", difficulty: "Fácil", points: 100, progress: 0, tint: "ink" },
+  { emoji: "🍳", title: "Desayuno en familia", subtitle: "Sorprendan a alguien preparándole el desayuno", difficulty: "Fácil", points: 120, progress: 65, tint: "sun", image: "https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?w=400&q=80" },
+  { emoji: "🤝", title: "Manos a la obra", subtitle: "Cocinen un plato entre todos, sin celulares", difficulty: "Medio", points: 250, progress: 30, tint: "coral", image: "https://images.unsplash.com/photo-1609220136736-443140cffec6?w=400&q=80" },
+  { emoji: "💌", title: "Carta al corazón", subtitle: "Escríbele algo lindo a alguien de tu familia", difficulty: "Fácil", points: 150, progress: 80, tint: "rose", image: "https://images.unsplash.com/photo-1518199266791-5375a83190b7?w=400&q=80" },
+  { emoji: "🌶️", title: "Receta de la abuela", subtitle: "Revivan juntos la receta secreta familiar", difficulty: "Épico", points: 500, progress: 15, tint: "ink", image: "https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?w=400&q=80" },
+  { emoji: "🎵", title: "Playlist familiar", subtitle: "Armen la lista perfecta para cenar juntos", difficulty: "Fácil", points: 90, progress: 0, tint: "sun", image: "https://images.unsplash.com/photo-1609220136736-443140cffec6?w=400&q=80" },
+  { emoji: "🧩", title: "Trivia de sabores", subtitle: "5 preguntas, 1 minuto, mucho sabor", difficulty: "Medio", points: 200, progress: 0, tint: "coral", image: "https://images.unsplash.com/photo-1434030216411-0b793f4b4173?w=400&q=80" },
+  { emoji: "🎨", title: "Dibuja a tu familia", subtitle: "Retrato exprés con tu cómplice favorito", difficulty: "Fácil", points: 110, progress: 0, tint: "rose", image: "https://images.unsplash.com/photo-1609220136736-443140cffec6?w=400&q=80" },
+  { emoji: "🏃", title: "Caminata épica", subtitle: "30 minutos juntos, al aire libre en familia", difficulty: "Medio", points: 220, progress: 0, tint: "sun", image: "https://images.unsplash.com/photo-1416879595882-3373a0480b5b?w=400&q=80" },
+  { emoji: "🌙", title: "Noche de gratitud", subtitle: "3 cosas lindas antes de dormir, todos juntos", difficulty: "Fácil", points: 100, progress: 0, tint: "ink", image: "https://images.unsplash.com/photo-1518199266791-5375a83190b7?w=400&q=80" },
 ] as const;
 
 function RetosPage() {
