@@ -87,6 +87,13 @@ function OnboardingPage() {
       const { error: mErr } = await supabase.from("family_members").insert(rows);
       if (mErr) throw mErr;
 
+      // Sync to Google Sheet (non-blocking for UX, but we await for accurate toast)
+      try {
+        await syncFn({ data: { familyId: family.id } });
+      } catch (syncErr) {
+        console.error("Sheet sync failed", syncErr);
+      }
+
       toast.success("¡Familia registrada! 🎉");
       navigate({ to: "/familia" });
     } catch (e: any) {
