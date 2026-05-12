@@ -57,7 +57,7 @@ function LoginPage() {
           options: { emailRedirectTo: `${window.location.origin}/onboarding` },
         });
         if (error) throw error;
-        toast.success("¡Cuenta creada! Revisa tu correo para confirmarla.");
+        toast.success("¡Cuenta creada! Bienvenidos a la aventura.");
       } else {
         const { error } = await supabase.auth.signInWithPassword({
           email: parsed.data.email,
