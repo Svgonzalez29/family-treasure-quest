@@ -1,12 +1,8 @@
 export const REGIONALES = [
+  "Sur",
   "Antioquia",
-  "Caribe",
-  "Pacífico",
-  "Andina",
-  "Orinoquía",
-  "Amazonía",
-  "Bogotá",
-  "Eje Cafetero",
+  "Costa",
+  "Centro",
 ] as const;
 
 export type Regional = (typeof REGIONALES)[number];
