@@ -1,9 +1,11 @@
 import { createFileRoute, useNavigate } from "@tanstack/react-router";
+import { useServerFn } from "@tanstack/react-start";
 import { useEffect, useState } from "react";
 import { z } from "zod";
 import { supabase } from "@/integrations/supabase/client";
 import { useSession } from "@/hooks/useSession";
 import { REGIONALES } from "@/lib/regionales";
+import { syncFamilyToSheet } from "@/lib/sheets.functions";
 import { toast } from "sonner";
 import { Plus, Trash2, Loader2, Users, MapPin, Heart } from "lucide-react";
 
