@@ -35,6 +35,7 @@ const schema = z.object({
 function OnboardingPage() {
   const { user, loading } = useSession();
   const navigate = useNavigate();
+  const syncFn = useServerFn(syncFamilyToSheet);
   const [familyName, setFamilyName] = useState("");
   const [regional, setRegional] = useState<string>("");
   const [members, setMembers] = useState<Member[]>([{ name: "", role: "Papá" }]);
