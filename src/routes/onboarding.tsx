@@ -1,9 +1,11 @@
 import { createFileRoute, useNavigate } from "@tanstack/react-router";
+import { useServerFn } from "@tanstack/react-start";
 import { useEffect, useState } from "react";
 import { z } from "zod";
 import { supabase } from "@/integrations/supabase/client";
 import { useSession } from "@/hooks/useSession";
 import { REGIONALES } from "@/lib/regionales";
+import { syncFamilyToSheet } from "@/lib/sheets.functions";
 import { toast } from "sonner";
 import { Plus, Trash2, Loader2, Users, MapPin, Heart } from "lucide-react";
 
@@ -33,6 +35,7 @@ const schema = z.object({
 function OnboardingPage() {
   const { user, loading } = useSession();
   const navigate = useNavigate();
+  const syncFn = useServerFn(syncFamilyToSheet);
   const [familyName, setFamilyName] = useState("");
   const [regional, setRegional] = useState<string>("");
   const [members, setMembers] = useState<Member[]>([{ name: "", role: "Papá" }]);
@@ -83,6 +86,13 @@ function OnboardingPage() {
       }));
       const { error: mErr } = await supabase.from("family_members").insert(rows);
       if (mErr) throw mErr;
+
+      // Sync to Google Sheet (non-blocking for UX, but we await for accurate toast)
+      try {
+        await syncFn({ data: { familyId: family.id } });
+      } catch (syncErr) {
+        console.error("Sheet sync failed", syncErr);
+      }
 
       toast.success("¡Familia registrada! 🎉");
       navigate({ to: "/familia" });
